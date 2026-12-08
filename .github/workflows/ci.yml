@@ -61,7 +61,7 @@ jobs:
         with:
           name: python-dist-ubuntu-24.04
           path: dist/validated
-      - name: Install the wheel and load the plugin entry point
+      - name: Install the wheel and check provider loading and filesystem paths
         run: python scripts/validate_release.py --check-wheel dist/validated
 
   compatibility:

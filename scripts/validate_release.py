@@ -110,6 +110,7 @@ def main():
                 ),
                 cwd=work,
             )
+            return python
 
         if args.check_wheel is not None:
             wheels = list(args.check_wheel.resolve().glob("*.whl"))
@@ -117,8 +118,29 @@ def main():
                 parser.error(
                     "--check-wheel requires a directory containing exactly one wheel"
                 )
-            wheel = wheels[0]
-            check_consumer("wheel-consumer", wheel)
+            python = check_consumer("wheel-consumer", wheels[0])
+            run(
+                "uv",
+                "pip",
+                "install",
+                "--python",
+                python,
+                "--no-sources",
+                *links,
+                "--group",
+                "dev",
+            )
+            run(
+                python,
+                "-I",
+                "-m",
+                "pytest",
+                "-q",
+                "-p",
+                "no:cacheprovider",
+                "tests/test_assets.py::test_public_files_cannot_escape_or_lie_about_mime",
+                "tests/test_assets.py::test_source_symlink_is_rejected",
+            )
             return
 
         output = args.output.resolve()

@@ -4,7 +4,8 @@
 uv 0.12.8. Ubuntu builds a wheel from the sdist, checks metadata and licenses,
 runs the full package tests against that wheel, checks strict Twine metadata,
 and installs both distributions in separate clean environments. macOS downloads
-the same wheel, installs its dependencies, and loads the provider entry point.
+the same wheel, loads the provider entry point, and checks that public asset
+lookups and source preparation reject symlinks on the runner's filesystem.
 PRs and pushes to main run Ruff in `quality.yml`. Manual validation and releases
 also run Ruff in the package validation script.
 
