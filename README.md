@@ -19,7 +19,7 @@ Use Python 3.14+, Core 0.8+ and SDK 0.4.1+. With the Toolframe CLI installed,
 generate the bundled Notes app:
 
 ```sh
-toolframe --home APP plugin new notes   --from pypi:toolframe-web==0.1.1 --template toolframe-web/notes
+toolframe --home APP plugin new notes   --from 'pypi:toolframe-web>=0.1.1,<0.2' --template toolframe-web/notes
 toolframe --home APP web prepare APP/plugins/notes
 ```
 

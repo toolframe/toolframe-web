@@ -11,7 +11,8 @@ merge through a passing PR, and tag that main commit as `v<project.version>`.
 `publish.yml` is manually dispatched on the matching version tag to publish to
 PyPI. The workflow reruns Linux/macOS validation and uploads only the
 distributions from that run;
-its publishing job never rebuilds them. Published files cannot be replaced.
+its publishing job compares both filenames and SHA-256 hashes with the Ubuntu
+validation result before upload. Published files cannot be replaced.
 
 Configure a PyPI pending or existing Trusted Publisher with:
 

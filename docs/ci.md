@@ -9,6 +9,15 @@ lookups and source preparation reject symlinks on the runner's filesystem.
 PRs and pushes to main run Ruff in `quality.yml`. Manual validation and releases
 also run Ruff in the package validation script.
 
+On PRs, pushes, and releases, Ubuntu resolves the candidate's Toolframe
+dependencies from PyPI and records their versions and SHA-256 hashes.
+macOS and the latest-SDK check use those verified files. The minimum-SDK check
+resolves compatible dependencies at the declared SDK floor. Standalone weekly
+checks resolve the latest compatible stable releases at run time.
+For the local commands, the validator writes the selection alongside
+`build/release-dist` in `build/release-dist-selection`. Pass `--selection PATH`
+to both commands to share it from another location.
+
 `quality.yml` checks branch naming, Ruff lint and formatting, and Conventional
 Commit messages and PR titles. Third-party Actions are pinned to commit IDs.
 Dependabot groups Action version and security updates into compliant branches.

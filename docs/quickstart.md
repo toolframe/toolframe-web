@@ -7,16 +7,16 @@ continue with the provider installation; do not generate the same plugin twice.
 
 ```sh
 toolframe --home APP init
-toolframe --home APP template show toolframe-web/notes --from pypi:toolframe-web==0.1.1 --json
-toolframe --home APP plugin new notes --from pypi:toolframe-web==0.1.1 --template toolframe-web/notes
+toolframe --home APP template show toolframe-web/notes --from 'pypi:toolframe-web>=0.1.1,<0.2' --json
+toolframe --home APP plugin new notes --from 'pypi:toolframe-web>=0.1.1,<0.2' --template toolframe-web/notes
 toolframe --home APP web prepare APP/plugins/notes
 ```
 
 Start `toolframe --home APP serve` in another terminal, then install the providers:
 
 ```sh
-toolframe --home APP plugin add pypi:toolframe-sql-sqlite==0.4.2 --enable
-toolframe --home APP plugin add pypi:toolframe-web==0.1.1 --enable
+toolframe --home APP plugin add 'pypi:toolframe-sql-sqlite>=0.4.2,<0.5' --enable
+toolframe --home APP plugin add 'pypi:toolframe-web>=0.1.1,<0.2' --enable
 # Install the wheel path printed by prepare:
 toolframe --home APP plugin add APP/plugins/notes/build/web/toolframe_notes-0.1.0-py3-none-any.whl --enable
 ```
