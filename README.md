@@ -13,6 +13,8 @@
 Build Python-authored HTML apps on Toolframe’s public URL.
 Each app owns its templates and browser assets, and calls services with the visitor’s permissions.
 
+[Toolframe Docs](https://toolframe.github.io/toolframe-docs/) · [Build a web app](https://toolframe.github.io/toolframe-docs/plugins/web/)
+
 ## Quick start
 
 Use Python 3.14+, Core 0.8+ and SDK 0.4.1+. With the Toolframe CLI installed,
